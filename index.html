@@ -112,8 +112,7 @@ h1,h2,h3{font-family:var(--h);font-weight:500;letter-spacing:-.03em}
 .pg{opacity:0;animation:pinglow 3.2s ease-in-out infinite}@keyframes pinglow{0%,100%{opacity:0}8%{opacity:1}20%{opacity:0}}
 @keyframes diepulse{50%{box-shadow:0 0 0 8px #101014,0 0 0 9px rgba(255,255,255,.4),0 0 90px rgba(255,255,255,.25),0 30px 60px rgba(0,0,0,.8)}}
 .die{animation:diepulse 3.2s ease-in-out infinite;position:absolute;inset:19%;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 30% 20%,#2a2a31,#0b0b0e 70%);border:1px solid rgba(255,255,255,.35);box-shadow:0 0 0 8px #101014,0 0 0 9px rgba(255,255,255,.18),0 0 60px rgba(255,255,255,.12),0 30px 60px rgba(0,0,0,.8)}
-.die img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block;filter:grayscale(1) contrast(1.08) brightness(1.05);transition:filter .6s}
-.ic-chip:hover .die img{filter:none}
+.die img{width:100%;height:100%;object-fit:cover;object-position:50% 35%;display:block}
 .mono-fallback{position:absolute;inset:0;display:none;place-items:center;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 14px),repeating-linear-gradient(90deg,rgba(255,255,255,.03) 0 1px,transparent 1px 14px),radial-gradient(circle at 50% 40%,#25252b,#09090b 70%)}
 .mono-fallback span{font:700 clamp(54px,9vw,96px)/1 'JetBrains Mono',monospace;letter-spacing:-.06em;background:linear-gradient(160deg,#fff,#7e7f8a);-webkit-background-clip:text;background-clip:text;color:transparent}
 .die.nofoto img{display:none}.die.nofoto .mono-fallback{display:grid}
@@ -190,6 +189,26 @@ h1,h2,h3{font-family:var(--h);font-weight:500;letter-spacing:-.03em}
 @keyframes floaty{0%,100%{translate:0 0;rotate:0deg}33%{translate:0 -9px;rotate:.35deg}66%{translate:0 -4px;rotate:-.35deg}}
 #xp .mc.in:hover{transform:translateY(-16px) scale(1.05);box-shadow:0 30px 70px rgba(0,0,0,.8),0 0 50px rgba(255,255,255,.1);z-index:2}
 #xp .mc:hover .ic span{background:#fff}#xp .mc:hover .ic svg{stroke:#000}
+
+/* abas de projetos */
+.ptabs{display:flex;gap:6px;padding:6px;border-radius:999px;border:1px solid var(--line);background:rgba(18,18,22,.8);width:fit-content;max-width:100%;margin:0 auto 26px;overflow-x:auto;scrollbar-width:none}
+.ptabs::-webkit-scrollbar{display:none}
+.ptabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;font:500 14px var(--b);color:var(--muted);transition:.25s;white-space:nowrap}
+.ptabs button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.ptabs button.on{background:#fff;color:#000}
+.pj[hidden]{display:none!important}
+.pj.enter>div{animation:pjin .6s var(--ease)}
+@keyframes pjin{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+.pjnav{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
+.pjnav button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);font-size:18px;transition:.25s}
+.pjnav button:hover{background:#fff;color:#000}
+.pjnav span{font:500 13px 'JetBrains Mono',monospace;color:var(--dim);min-width:44px;text-align:center}
+.wv{transform-box:fill-box;transform-origin:center;animation:wave 2.7s linear infinite;opacity:0}
+@keyframes wave{0%{transform:scale(.3);opacity:.9}100%{transform:scale(9);opacity:0}}
+.spark{animation:spk .9s steps(1) infinite}.spark.rx{animation-delay:.35s}
+@keyframes spk{0%,100%{opacity:1}20%{opacity:0}40%{opacity:1}55%{opacity:0}75%{opacity:1}}
+.glow{animation:glw .9s ease-in-out infinite}@keyframes glw{50%{opacity:.25}}
+#pumpFan.on{animation:spinr .5s linear infinite}
 /* lesson quote */
 .lesson{margin-top:22px;border-radius:24px;padding:1px;background:linear-gradient(90deg,rgba(255,255,255,.4),rgba(255,255,255,.05))}
 .lesson>div{border-radius:23px;background:radial-gradient(ellipse at 0% 0%,#18181d,#000 60%);padding:clamp(24px,4vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
@@ -385,10 +404,88 @@ h1,h2,h3{font-family:var(--h);font-weight:500;letter-spacing:-.03em}
   <div class="wrap">
     <div class="head rv">
       <span class="badge">Projetos</span>
-      <h2 class="grad">Projeto em destaque</h2>
-      <p>Os outros projetos, com código, placas e fotos, ficam no meu GitHub.</p>
+      <h2 class="grad">Projetos que já fiz</h2>
+      <p>Escolha um projeto. O código, as placas e as fotos ficam no meu GitHub.</p>
     </div>
-    <div class="split rv">
+    <div class="ptabs rv" role="tablist" aria-label="Projetos">
+      <button role="tab" id="t-p-hertz" aria-controls="p-hertz" aria-selected="true" class="on">Experimento de Hertz</button><button role="tab" id="t-p-irr" aria-controls="p-irr" aria-selected="false" class="">Irrigação inteligente</button><button role="tab" id="t-p-estufa" aria-controls="p-estufa" aria-selected="false" class="">Estufa Inteligente</button><button role="tab" id="t-p-buck" aria-controls="p-buck" aria-selected="false" class="">Conversor Buck</button>
+    </div>
+    <div class="pjwrap rv">
+      <div class="split pj" id="p-hertz" role="tabpanel">
+      <div>
+        <div class="pic">
+          <svg viewBox="0 0 560 440" role="img" aria-label="Ilustração animada do experimento de Hertz: transmissor com faísca emitindo ondas até o receptor">
+            <defs><linearGradient id="cu" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6e7f0"/><stop offset=".5" stop-color="#8d8e98"/><stop offset="1" stop-color="#cfd0da"/></linearGradient></defs>
+            <rect x="20" y="330" width="520" height="16" rx="4" fill="#1c1c21" stroke="rgba(255,255,255,.15)"/>
+            <g id="ruler"></g>
+            <g class="waves" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"><circle class="wv" vector-effect="non-scaling-stroke" cx="150" cy="200" r="30"/><circle class="wv" vector-effect="non-scaling-stroke" cx="150" cy="200" r="30" style="animation-delay:-.9s"/><circle class="wv" vector-effect="non-scaling-stroke" cx="150" cy="200" r="30" style="animation-delay:-1.8s"/></g>
+            <rect x="140" y="86" width="20" height="104" rx="3" fill="url(#cu)"/><rect x="140" y="210" width="20" height="104" rx="3" fill="url(#cu)"/>
+            <circle cx="150" cy="192" r="5" fill="#d9dae4"/><circle cx="150" cy="208" r="5" fill="#d9dae4"/>
+            <path class="spark" d="M150 195l-5 4 7 2-6 4" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle class="glow" cx="150" cy="200" r="16" fill="#fff" opacity=".0"/>
+            <text x="150" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#fff">TX</text>
+            <rect x="96" y="250" width="40" height="58" rx="6" fill="#141418" stroke="rgba(255,255,255,.3)"/>
+            <g fill="none" stroke="#c8c9d4" stroke-width="2"><path d="M104 262h24M104 270h24M104 278h24M104 286h24M104 294h24"/></g>
+            <text x="116" y="322" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(255,255,255,.55)">ZVS</text>
+            <path d="M136 268H146V214M136 292H156V214" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="1.5"/>
+            <rect x="404" y="120" width="14" height="72" rx="3" fill="url(#cu)"/><rect x="404" y="208" width="14" height="72" rx="3" fill="url(#cu)"/>
+            <circle cx="411" cy="195" r="4" fill="#d9dae4"/><circle cx="411" cy="205" r="4" fill="#d9dae4"/>
+            <path class="spark rx" d="M411 197l-3 3 5 1-4 3" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="411" y="106" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="13" fill="#fff">RX</text>
+            <text x="280" y="392" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="rgba(255,255,255,.45)">sem fio entre TX e RX · distância medida na régua</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <span class="badge">2026 · Eletromagnetismo 1 · IFSP</span>
+          <h2 class="grad">Experimento de Hertz</h2>
+          <p class="lead">Reprodução do experimento de 1887 que provou as ondas eletromagnéticas. Uma faísca no transmissor gera a onda, e outra faísca aparece no receptor, sem nenhum fio entre os dois.</p>
+          <ul class="chk"><li>Fonte de alta tensão com módulo ZVS e bobina flyback</li><li>Antenas TX e RX recortadas na prototipadora de PCB</li><li>Centelhadores com parafusos soldados nas pontas</li><li>Testado em grupo, medindo a distância com régua</li></ul>
+          <a class="btn2" style="margin-top:26px" href="https://github.com/ArthurAlvesNegrao/engenharia-eletrica-ifsp/tree/main/6-semestre-2026-2/eletromagnetismo/experimento-de-hertz" target="_blank" rel="noopener">Ver no GitHub</a>
+        </div>
+      </div>
+    </div>
+<div class="split pj" id="p-irr" role="tabpanel">
+      <div>
+        <div class="pic">
+          <svg viewBox="0 0 560 440" role="img" aria-label="Ilustração animada da irrigação inteligente: sensor no solo, bomba e gotejamento controlados pelo ESP32">
+            <rect x="60" y="250" width="360" height="110" rx="10" fill="#2a2724" stroke="rgba(255,255,255,.15)"/>
+            <rect id="wet" x="60" y="250" width="360" height="110" rx="10" fill="#0e1622" opacity=".2"/>
+            <g fill="rgba(255,255,255,.08)"><circle cx="100" cy="300" r="3"/><circle cx="180" cy="330" r="2"/><circle cx="260" cy="290" r="2.5"/><circle cx="340" cy="335" r="3"/><circle cx="380" cy="285" r="2"/></g>
+            <path d="M80 150H400" stroke="#c8c9d4" stroke-width="5" stroke-linecap="round"/>
+            <g fill="#c8c9d4"><rect x="118" y="150" width="6" height="10" rx="2"/><rect x="238" y="150" width="6" height="10" rx="2"/><rect x="358" y="150" width="6" height="10" rx="2"/></g>
+            <g id="idrops" fill="#e8f1ff" opacity="0"></g>
+            <g class="leaf"><path d="M121 250C121 222 112 208 100 202M121 232C128 216 142 212 152 210" fill="none" stroke="#d6d7e0" stroke-width="3" stroke-linecap="round"/><ellipse cx="100" cy="200" rx="13" ry="6" transform="rotate(-30 100 200)" fill="#e4e5f2"/><ellipse cx="154" cy="208" rx="12" ry="6" transform="rotate(15 154 208)" fill="#e4e5f2"/></g>
+            <g class="leaf" style="animation-delay:-1.4s"><path d="M241 250C241 220 230 202 216 196M241 228C252 210 270 206 282 206" fill="none" stroke="#d6d7e0" stroke-width="3" stroke-linecap="round"/><ellipse cx="214" cy="194" rx="15" ry="7" transform="rotate(-35 214 194)" fill="#e4e5f2"/><ellipse cx="284" cy="204" rx="14" ry="7" transform="rotate(10 284 204)" fill="#e4e5f2"/></g>
+            <g class="leaf" style="animation-delay:-2.5s"><path d="M361 250C361 224 372 210 386 204M361 234C350 218 336 214 326 212" fill="none" stroke="#d6d7e0" stroke-width="3" stroke-linecap="round"/><ellipse cx="388" cy="202" rx="13" ry="6" transform="rotate(30 388 202)" fill="#e4e5f2"/><ellipse cx="324" cy="210" rx="12" ry="6" transform="rotate(-15 324 210)" fill="#e4e5f2"/></g>
+            <g><rect x="296" y="264" width="6" height="40" fill="#bfc0ca"/><rect x="308" y="264" width="6" height="40" fill="#bfc0ca"/><rect x="290" y="250" width="30" height="16" rx="3" fill="#141418" stroke="rgba(255,255,255,.4)"/></g>
+            <rect x="440" y="230" width="80" height="120" rx="8" fill="#101014" stroke="rgba(255,255,255,.3)"/>
+            <rect id="tankW" x="446" y="270" width="68" height="74" rx="4" fill="#cfe0ff" opacity=".35"/>
+            <text x="480" y="252" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="rgba(255,255,255,.6)">reservatório</text>
+            <path d="M480 230V150H400" fill="none" stroke="#c8c9d4" stroke-width="5" stroke-linejoin="round"/>
+            <circle id="pump" cx="480" cy="190" r="13" fill="#141418" stroke="#fff" stroke-width="2"/>
+            <path id="pumpFan" d="M480 182v16M472 190h16" stroke="#fff" stroke-width="2" style="transform-box:fill-box;transform-origin:center"/>
+            <rect x="60" y="40" width="200" height="78" rx="10" fill="#0d0d11" stroke="rgba(255,255,255,.3)"/>
+            <text x="76" y="64" font-family="JetBrains Mono,monospace" font-size="11" fill="rgba(255,255,255,.6)">ESP32 · solo</text>
+            <text x="76" y="92" font-family="Poppins,sans-serif" font-size="24" fill="#fff" id="soilTxt">62%</text>
+            <rect x="150" y="80" width="96" height="8" rx="4" fill="rgba(255,255,255,.12)"/><rect id="soilBar" x="150" y="80" width="60" height="8" rx="4" fill="#fff"/>
+            <text x="76" y="108" font-family="Inter,sans-serif" font-size="10" fill="rgba(255,255,255,.6)" id="pumpTxt">bomba desligada</text>
+            <g id="irrBtn" style="cursor:pointer" tabindex="0" role="button" aria-label="Irrigar agora">
+              <rect x="290" y="56" width="110" height="46" rx="23" fill="#fff"/>
+              <text x="345" y="84" text-anchor="middle" font-family="Inter,sans-serif" font-weight="700" font-size="13" fill="#000">Irrigar ▶</text>
+            </g>
+            <text x="240" y="396" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" fill="rgba(255,255,255,.45)">clique em Irrigar, como as crianças faziam na demonstração</text>
+          </svg>
+        </div>
+        <div class="txt">
+          <span class="badge">2023 – 2024 · ETEC e Extensão IFSP</span>
+          <h2 class="grad">Irrigação inteligente</h2>
+          <p class="lead">Sistema que molha o solo só quando precisa, com monitoramento em tempo real. Nasceu no técnico, foi para quatro feiras e virou projeto de extensão no IFSP, como demonstração para alunos do ensino fundamental.</p>
+          <ul class="chk"><li>ESP32 com sensores controlando a irrigação</li><li>Funciona sozinho, com botão para as crianças acionarem</li><li>Apresentado na Mostra 3M, Bragantec, Bentotec e Culto à Ciência</li><li>Foco em evitar desperdício de água</li></ul>
+          
+        </div>
+      </div>
+    </div>
+<div class="split pj" id="p-estufa" role="tabpanel">
       <div>
         <div class="pic">
           <svg viewBox="0 0 560 440" role="img" aria-label="Ilustração animada da Estufa Inteligente: caixa de madeira com iluminação, névoa e plantas">
@@ -420,18 +517,50 @@ h1,h2,h3{font-family:var(--h);font-weight:500;letter-spacing:-.03em}
           </svg>
         </div>
         <div class="txt">
-          <span class="badge">Destaque · Instrumentação e Controle</span>
+          <span class="badge">2026 · Instrumentação e Controle · IFSP</span>
           <h2 class="grad">Estufa Inteligente</h2>
           <p class="lead">Estufa fechada que controla temperatura e umidade para cultivo de ervas. Fiquei com a estrutura, a instrumentação, a placa, a calibração do PT100 e os ensaios, com orientação dos professores Felipe Marques Pires e Francisco Ubaldo Vieira Junior.</p>
-          <ul class="chk">
-            <li>ESP32-S3 em placa própria no KiCad, face simples e PTH</li>
-            <li>SHT30 e PT100 via MAX31865, com calibração</li>
-            <li>Nebulização, ventilação e iluminação ensaiadas contra T e UR</li>
-            <li>Exposta na Mostra de Projetos do IFSP Campinas</li>
-          </ul>
-          <a class="btn2" style="margin-top:26px" href="https://github.com/ArthurAlvesNegrao?tab=repositories" target="_blank" rel="noopener">Ver todos os projetos no GitHub</a>
+          <ul class="chk"><li>ESP32-S3 em placa própria no KiCad, face simples e PTH</li><li>SHT30 e PT100 via MAX31865, com calibração</li><li>Nebulização, ventilação e iluminação ensaiadas contra T e UR</li><li>Exposta na Mostra de Projetos do IFSP Campinas</li></ul>
+          
         </div>
       </div>
+    </div>
+<div class="split pj" id="p-buck" role="tabpanel">
+      <div>
+        <div class="pic">
+          <svg viewBox="0 0 560 440" role="img" aria-label="Ilustração animada de um conversor Buck: chave comutando, corrente no indutor e formas de onda">
+            <g fill="none" stroke="#c8c9d4" stroke-width="2.4" stroke-linejoin="round">
+              <path d="M70 90H150M210 90H260M340 90H420V200M420 90H480V200M70 90V200H480M260 90V130M260 160V200"/>
+            </g>
+            <circle cx="70" cy="145" r="22" fill="#0d0d11" stroke="#c8c9d4" stroke-width="2.4"/><text x="70" y="150" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#fff">Vin</text>
+            <circle cx="150" cy="90" r="4" fill="#fff"/><circle cx="210" cy="90" r="4" fill="#fff"/>
+            <line id="sw" x1="150" y1="90" x2="208" y2="90" stroke="#fff" stroke-width="3" stroke-linecap="round" style="transform-origin:150px 90px;transition:transform .15s"/>
+            <text x="180" y="72" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#fff">S</text>
+            <path d="M248 160L272 160L260 132Z" fill="#c8c9d4"/><path d="M246 132H274" stroke="#c8c9d4" stroke-width="2.4"/><text x="282" y="152" font-family="JetBrains Mono,monospace" font-size="12" fill="#fff">D</text>
+            <path d="M260 90c6-16 14-16 20 0c6-16 14-16 20 0c6-16 14-16 20 0c6-16 14-16 20 0" fill="#000" stroke="#c8c9d4" stroke-width="2.4"/><text x="300" y="66" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12" fill="#fff">L</text>
+            <rect x="404" y="134" width="32" height="5" fill="#c8c9d4"/><rect x="404" y="146" width="32" height="5" fill="#c8c9d4"/><text x="446" y="146" font-family="JetBrains Mono,monospace" font-size="12" fill="#fff">C</text>
+            <rect x="470" y="118" width="20" height="56" rx="3" fill="#0d0d11" stroke="#c8c9d4" stroke-width="2.4"/><text x="500" y="150" font-family="JetBrains Mono,monospace" font-size="12" fill="#fff">R</text>
+            <path id="loopOn" d="M92 145V90H260H340H480V200H70V167" fill="none"/>
+            <path id="loopOff" d="M260 160V200H480V90H340H260V132" fill="none"/>
+            <g id="dots"></g>
+            <rect x="40" y="240" width="480" height="150" rx="12" fill="#0a0a0d" stroke="rgba(255,255,255,.18)"/>
+            <text x="56" y="262" font-family="JetBrains Mono,monospace" font-size="11" fill="rgba(255,255,255,.55)">PWM</text>
+            <text x="56" y="330" font-family="JetBrains Mono,monospace" font-size="11" fill="rgba(255,255,255,.55)">iL</text>
+            <path d="M90 352H510" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 5"/><text x="510" y="346" text-anchor="end" font-family="Inter,sans-serif" font-size="10" fill="rgba(255,255,255,.6)">referência de corrente média</text>
+            <path id="pwmW" fill="none" stroke="#fff" stroke-width="2"/>
+            <path id="ilW" fill="none" stroke="#fff" stroke-width="2.2"/>
+          </svg>
+        </div>
+        <div class="txt">
+          <span class="badge">2026 · Projeto de Controle da Potência · IFSP</span>
+          <h2 class="grad">Conversor Buck com controle por corrente média</h2>
+          <p class="lead">Projeto de um conversor Buck com malha de corrente média (ACMC), modelado e simulado no MATLAB/Simulink, com relatório técnico feito em dupla. O próximo passo da disciplina é aplicar o mesmo controle a um conversor Boost.</p>
+          <ul class="chk"><li>Modelagem do conversor e da malha de controle</li><li>Simulação no MATLAB/Simulink</li><li>Controle da corrente média no indutor</li><li>Relatório técnico em dupla</li></ul>
+          
+        </div>
+      </div>
+    </div>
+      <div class="pjnav"><button id="pjPrev" aria-label="Projeto anterior">←</button><span id="pjCount">1 / 4</span><button id="pjNext" aria-label="Próximo projeto">→</button><a class="btn2" href="https://github.com/ArthurAlvesNegrao?tab=repositories" target="_blank" rel="noopener">Ver todos no GitHub</a></div>
     </div>
   </div>
 </section>
@@ -618,6 +747,37 @@ document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.c
   tint.setAttribute('opacity',Math.max(0,(T-26)/6*.16).toFixed(3));lamp.setAttribute('fill',T>28?'#ffe2b8':'#fff')};
  upd();if(!RM)setInterval(upd,120)}
 
+
+/* abas de projetos */
+{const tabsB=[...document.querySelectorAll('.ptabs button')],pans=[...document.querySelectorAll('.pj')];let cur=0;
+ const show=(i,focus)=>{cur=(i+pans.length)%pans.length;pans.forEach((p,k)=>{p.hidden=k!==cur;p.classList.remove('enter')});void pans[cur].offsetWidth;pans[cur].classList.add('enter');
+  tabsB.forEach((b,k)=>{b.classList.toggle('on',k===cur);b.setAttribute('aria-selected',k===cur);b.tabIndex=k===cur?0:-1});
+  tabsB[cur].scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});if(focus)tabsB[cur].focus();$('pjCount').textContent=(cur+1)+' / '+pans.length};
+ tabsB.forEach((b,k)=>{b.addEventListener('click',()=>show(k));b.addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1,true);if(e.key==='ArrowLeft')show(cur-1,true)})});
+ $('pjPrev').addEventListener('click',()=>show(cur-1));$('pjNext').addEventListener('click',()=>show(cur+1));
+ pans.forEach((p,k)=>p.hidden=k!==0);
+ /* régua do Hertz */
+ let r='';for(let x=30;x<=530;x+=10){r+=`<path d="M${x} 330v${x%50===0?10:5}" stroke="rgba(255,255,255,.35)"/>`}$('ruler').innerHTML=r;
+ /* irrigação */
+ const idr=$('idrops');let h='';[121,241,361].forEach(x=>{for(let k=0;k<5;k++)h+=`<ellipse class="drop" cx="${x+(Math.random()*6-3).toFixed(1)}" cy="164" rx="1.4" ry="3.4" style="animation-delay:${(-Math.random()*1.1).toFixed(2)}s;animation-duration:${(0.55+Math.random()*0.3).toFixed(2)}s"/>`});idr.innerHTML=h;
+ document.querySelectorAll('#idrops .drop').forEach(d=>d.style.setProperty('--fall','80px'));
+ let soil=62,pump=false;const st=$('soilTxt'),sb=$('soilBar'),pt=$('pumpTxt'),fan=$('pumpFan'),wet=$('wet'),tank=$('tankW');let tankL=74;
+ const setPump=v=>{pump=v;idr.setAttribute('opacity',v?1:0);fan.classList.toggle('on',v);pt.textContent=v?'bomba ligada':'bomba desligada';$('pump').setAttribute('fill',v?'#2a2a32':'#141418')};
+ const irr=()=>{if(!pump)setPump(true)};
+ $('irrBtn').addEventListener('click',irr);$('irrBtn').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();irr()}});
+ setInterval(()=>{if(pump){soil+=1.6;tankL=Math.max(20,tankL-.5);if(soil>=78)setPump(false)}else{soil-=.35;tankL=Math.min(74,tankL+.15);if(soil<=35)setPump(true)}
+  soil=Math.max(20,Math.min(85,soil));st.textContent=Math.round(soil)+'%';sb.setAttribute('width',(96*soil/100).toFixed(1));wet.setAttribute('opacity',(0.05+soil/100*.6).toFixed(2));tank.setAttribute('y',344-tankL);tank.setAttribute('height',tankL)},150);
+ /* buck */
+ const sw=$('sw'),lon=$('loopOn'),loff=$('loopOff'),dots=$('dots');let dh='';for(let k=0;k<7;k++)dh+='<circle r="3.5" fill="#fff"/>';dots.innerHTML=dh;const dc=[...dots.children];
+ const Lon=lon.getTotalLength(),Loff=loff.getTotalLength();const P=1.6,D=.45;let tb=0;
+ const pw=$('pwmW'),il=$('ilW');
+ const wave=()=>{let a='',b='';const x0=90,x1=510,per=105;for(let x=x0;x<=x1;x+=1){const ph=(((x-x0)/per)+tb/P)%1;const on=ph<D;a+=(x===x0?'M':'L')+x+' '+(on?268:292);const y=on?352-(-14+28*ph/D):352-(14-28*(ph-D)/(1-D));b+=(x===x0?'M':'L')+x+' '+y.toFixed(1)}pw.setAttribute('d',a);il.setAttribute('d',b)};
+ let last=performance.now();
+ const bl=t=>{const dt=(t-last)/1000;last=t;tb=(tb+dt)%P;const on=(tb/P)<D;sw.style.transform=on?'rotate(0deg)':'rotate(-28deg)';
+  const path=on?lon:loff,L=on?Lon:Loff;dc.forEach((c,k)=>{const q=((t/1000*0.35+k/dc.length)%1)*L;const pt2=path.getPointAtLength(q);c.setAttribute('cx',pt2.x);c.setAttribute('cy',pt2.y)});
+  if(!document.getElementById('p-buck').hidden)wave();requestAnimationFrame(bl)};
+ wave();if(!RM)requestAnimationFrame(bl)}
+
 /* linha do tempo e métodos */
 const rows=[...document.querySelectorAll('.st')],evs=[...document.querySelectorAll('.ev')],traj=$('traj'),fill=traj.querySelector('.fill');
 
@@ -659,13 +819,14 @@ const cur=document.createElement('span');cur.className='cc';
 if(RM){chars.forEach(c=>c.classList.add('v'));lines[lines.length-1].appendChild(cur)}
 const T=[['','Oi, eu sou o '],['grad','Arthur'],['smile',' :)']],typ=$('typ'),hc=$('hcaret');
 const fillTitle=()=>{typ.innerHTML=T.map(([c,t])=>c?`<span class="${c}">${t}</span>`:t).join('')};
-if(RM)fillTitle();
+const wink=()=>{setInterval(()=>{const sm=typ.querySelector('.smile');if(!sm)return;sm.textContent=' ;)';setTimeout(()=>{sm.textContent=' :)'},500)},2800)};
+if(RM){fillTitle();wink()}
 else{let ci=0;const typeStep=()=>{hc.style.display='none';for(let k=0;k<3&&ci<chars.length;k++,ci++){chars[ci].classList.add('v')}
  const last=chars[ci-1];if(last){last.after(cur);lines.forEach(l=>l.classList.toggle('cur',l.contains(cur)))}
  if(ci<chars.length)setTimeout(typeStep,22)};
  let ti=0,seg=0;const full=T.map(x=>x[1]).join('').length;
  const typeTitle=()=>{ti++;let left=ti;typ.innerHTML=T.map(([c,t])=>{const part=t.slice(0,Math.max(0,left));left-=t.length;return part?(c?`<span class="${c}">${part}</span>`:part):''}).join('');
-  if(ti<full){const ch=T.map(x=>x[1]).join('')[ti-1];setTimeout(typeTitle,ch===','?260:ch===' '?70:60+Math.random()*60)}else setTimeout(typeStep,650)};
+  if(ti<full){const ch=T.map(x=>x[1]).join('')[ti-1];setTimeout(typeTitle,ch===','?260:ch===' '?70:60+Math.random()*60)}else{setTimeout(typeStep,650);wink()}};
  setTimeout(typeTitle,500)}
 
 /* foto */
