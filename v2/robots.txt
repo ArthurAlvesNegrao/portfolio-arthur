@@ -1,0 +1,4 @@
+User-Agent: *
+Disallow: /
+
+Sitemap: https://arthuralvesnegrao.github.io/portfolio-arthur/v2/sitemap.xml
