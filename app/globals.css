@@ -1,0 +1,237 @@
+@import 'tailwindcss';
+@import '../styles/tokens.css';
+
+/* Dark mode is the only mode (spec Chapter 2: "Dark Mode will be the
+   default. No Light Mode."). `color-scheme: dark` makes native browser
+   UI (scrollbars, form controls, etc.) render dark by default too. */
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
+  /* Anchor targets land below the fixed navbar instead of under it. */
+  scroll-padding-top: 5.5rem;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-fg);
+  color: var(--color-bg);
+}
+
+/* Technical-drawing grid behind every page (spec: "Dynamic Grid",
+   "Minimal engineering diagrams"). Static CSS — zero runtime cost. */
+.bg-blueprint {
+  background-image:
+    linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%);
+}
+
+.text-gradient {
+  background: linear-gradient(180deg, #ffffff 30%, #8a8a8a 120%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Visible, consistent focus ring for every interactive element that does
+   not define its own (accessibility review §16.6 — never removed). */
+:where(a, button, [role='button'], [tabindex]:not([tabindex='-1']), summary):focus-visible {
+  outline: 2px solid var(--color-fg);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- Keyframes ------------------------------------------------------- */
+
+@keyframes marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0);
+  }
+}
+
+@keyframes scroll-cue {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+}
+
+@keyframes soft-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(255 255 255 / 0);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgb(255 255 255 / 0.08);
+  }
+}
+
+@keyframes trace-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-out {
+  0%,
+  80% {
+    opacity: 1;
+    visibility: visible;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-mark {
+  0%,
+  45% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  70%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+.animate-scroll-cue {
+  animation: scroll-cue 1.8s ease-in-out infinite;
+}
+
+.animate-soft-pulse {
+  animation: soft-pulse 4s ease-in-out infinite;
+}
+
+/* Marquee pauses on hover and while any logo inside has keyboard focus. */
+.marquee-group:hover .animate-marquee,
+.marquee-group:focus-within .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* ---- Intro (loading) sequence ----------------------------------------
+   Pure CSS so it can never block the page: it plays and removes itself
+   even if JavaScript fails. A tiny inline script in <head> sets
+   html[data-intro="skip"] after the first visit in a session. */
+.intro {
+  animation: intro-out 1.8s ease-out forwards;
+}
+.intro path {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: trace-draw 1.1s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+.intro .intro-mark {
+  animation: intro-mark 1.4s ease-out forwards;
+}
+html[data-intro='skip'] .intro {
+  display: none;
+}
+
+/* Custom cursor hides the native one only while it is active, and never
+   over text fields (an I-beam caret is functional, not decorative). */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
+}
+html.has-custom-cursor :is(input, textarea, select, [contenteditable='true']) {
+  cursor: auto !important;
+}
+
+/* Respect reduced-motion globally as a floor; components layer their own
+   behavior on top of this (MotionProvider / useReducedMotion). */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .intro {
+    display: none;
+  }
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* ---- Print (Virtual Resume "Print Resume") ---------------------------
+   Prints a clean, light, ink-friendly resume. Everything decorative or
+   navigational is marked .no-print. */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html {
+    color-scheme: light;
+  }
+  body {
+    background: #fff !important;
+    color: #111 !important;
+    font-size: 10.5pt;
+  }
+  .no-print,
+  header[role='banner'],
+  footer[role='contentinfo'],
+  .intro {
+    display: none !important;
+  }
+  .print-plain,
+  .print-plain * {
+    background: transparent !important;
+    color: #111 !important;
+    border-color: #ccc !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .print-plain a {
+    text-decoration: none;
+  }
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}

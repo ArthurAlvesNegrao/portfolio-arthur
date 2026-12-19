@@ -1,0 +1,63 @@
+/**
+ * Design tokens.
+ *
+ * Tailwind v4 CSS-first theme: every `--color-*`, `--radius-*`, `--shadow-*`
+ * and `--font-*` key below both defines a CSS variable and generates the
+ * matching Tailwind utility class (e.g. `--color-card` -> `bg-card`,
+ * `border-card`, `text-card`; `--radius-card` -> `rounded-card`).
+ *
+ * Source: Portfolio Specification, Chapter 2 (Visual Identity & Design
+ * System). Names below are semantic aliases for the spec's literal labels
+ * (documented inline) so components read naturally (`bg-surface`,
+ * `text-fg`) rather than repeating the spec's prose labels as class names.
+ *
+ * Dark mode is the only mode — see app/globals.css.
+ */
+
+@theme {
+  /* ---- Colors --------------------------------------------------------- */
+  /* spec: Background */
+  --color-bg: #050505;
+  /* spec: Secondary Background */
+  --color-bg-secondary: #0e0e0e;
+  /* spec: Cards */
+  --color-surface: #171717;
+  /* spec: Borders */
+  --color-border: #2b2b2b;
+  /* spec: Primary Text */
+  --color-fg: #ffffff;
+  /* spec: Secondary Text */
+  --color-fg-secondary: #bebebe;
+  /* spec: Muted Text */
+  --color-fg-muted: #8a8a8a;
+  /* spec: Hover Accent */
+  --color-accent: #f2f2f2;
+  /* spec: Success / Warning / Danger */
+  --color-success: #34d399;
+  --color-warning: #fbbf24;
+  --color-danger: #ef4444;
+
+  /* ---- Border radius ---------------------------------------------------
+     spec: Cards 18px / Buttons 16px / Images 22px / Floating Elements 28px */
+  --radius-card: 18px;
+  --radius-button: 16px;
+  --radius-image: 22px;
+  --radius-float: 28px;
+
+  /* ---- Shadows ----------------------------------------------------------
+     spec: "very subtle... prefer depth created by transparency" */
+  --shadow-soft: 0 10px 30px rgb(0 0 0 / 0.25);
+
+  /* ---- Typography --------------------------------------------------------
+     spec: Inter (primary) / Manrope, General Sans (alternatives) for text,
+     JetBrains Mono for code — self-hosted through next/font/local in
+     app/layout.tsx, which defines --font-inter / --font-jetbrains-mono.
+     Font *weights* (800 headings / 700 section titles / 400 body) use Tailwind's existing font-extrabold/font-bold/font-normal
+     utilities directly — no custom tokens needed for those. */
+  --font-sans:
+    var(--font-inter), 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono:
+    var(--font-jetbrains-mono), 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas,
+    monospace;
+}
