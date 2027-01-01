@@ -338,6 +338,12 @@ h1,h2,h3{font-family:var(--h);font-weight:500;letter-spacing:-.03em}
 
 :focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:8px}
 /* ===== tema ASCII / eletrônica digital ===== */
+.edu .ttl{color:#fff;text-decoration:underline;text-decoration-color:rgba(255,255,255,.3);text-underline-offset:4px}.edu .ttl:hover{text-decoration-color:#fff}.edu .ttl svg{vertical-align:2px}
+.edu .certs{display:flex;flex-direction:column;gap:8px;margin-top:auto;padding-top:18px}
+.edu .certs a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;font-size:13.5px;color:var(--silver);transition:border-color .3s,background .3s}
+.edu .certs a:hover{border-color:#fff;background:rgba(255,255,255,.04);color:#fff}
+.edu .certs b{flex:none;font:500 11.5px 'JetBrains Mono',monospace;color:var(--dim);display:flex;align-items:center;gap:6px}
+
 .tile.gea{padding:0 16px;background:#0503ba;width:clamp(200px,20vw,270px)}.tile.gea img{height:auto;width:100%;max-width:none}
 .brand i{background:none!important;width:auto!important;color:var(--dim)!important;font-size:14px!important;border-radius:0!important}
 .badge{font:500 12.5px 'JetBrains Mono',ui-monospace,Consolas,monospace;border-radius:6px;padding:6px 14px 6px 12px;letter-spacing:0;gap:8px}
@@ -753,16 +759,18 @@ const fairs=[
  {n:'11ª Mostra de Ciências e Tecnologia Instituto 3M',w:'Novembro de 2023',u:'http://easycertificates.lsitec.org.br/validate/c06faef4-52f0-43b9-836e-bef213a430dc/'}
 ];
 const GEA_ON=true;
+const CERT='https://arthuralvesnegrao.github.io/portfolio-arthur/certificados/';
+const certs={tec:{n:'Diploma de Técnico em Eletrônica',w:'ETEC Bento Quirino · 2023',u:CERT+'Diploma_Tecnico_Eletronica.pdf'},cmd:{n:'Comandos Elétricos · 120 h',w:'SENAI Sumaré · 2024',u:CERT+'Certificado_SENAI_Comandos_Eletricos.pdf'},clp:{n:'CLP Siemens, TIA Portal · 40 h',w:'SENAI Sumaré · 2024',u:CERT+'Certificado_SENAI_CLP_TIA_Portal.pdf'},clpa:{n:'CLP Siemens, TIA Portal Avançado · 40 h',w:'SENAI Sumaré · 2024',u:CERT+'Certificado_SENAI_CLP_TIA_Portal_Avancado.pdf'}};
 const ev=[
- {y:'2023',t:'Técnico em Eletrônica',w:'ETEC Bento Quirino · Campinas',d:'Foi onde tudo começou. Em período integral, aprendi eletrônica analógica e digital, montagem e programação, e descobri que queria seguir na área.'},
+ {y:'2023',c:['tec'],t:'Técnico em Eletrônica',w:'ETEC Bento Quirino · Campinas',d:'Foi onde tudo começou. Em período integral, aprendi eletrônica analógica e digital, montagem e programação, e descobri que queria seguir na área.'},
  {y:'2023',t:'Irrigação inteligente nas feiras',w:'Projeto do técnico',d:'Desenvolvi com minha equipe um sistema de irrigação inteligente para solos argilosos, com monitoramento em tempo real, e apresentei em quatro feiras de ciências.',f:true},
- {y:'2024',t:'Engenharia Elétrica e cursos SENAI',w:'IFSP Câmpus Campinas · SENAI Sumaré',d:'Entrei na Engenharia Elétrica do IFSP e, em paralelo, fiz no SENAI os cursos de Comandos Elétricos e de CLP Siemens no TIA Portal, básico e avançado.'},
+ {y:'2024',c:['cmd','clp','clpa'],t:'Engenharia Elétrica e cursos SENAI',w:'IFSP Câmpus Campinas · SENAI Sumaré',d:'Entrei na Engenharia Elétrica do IFSP e, em paralelo, fiz no SENAI os cursos de Comandos Elétricos e de CLP Siemens no TIA Portal, básico e avançado.'},
  {y:'2025',t:'Estágio na Pirelli',w:'Qualidade e Uniformidade · Campinas',d:'Comecei na área de Qualidade e Uniformidade, onde levei programação para o dia a dia da fábrica: relatórios automáticos, painéis e análises de dados das máquinas.'},
  /* GEA: pronto para ligar quando o estágio começar (troque GEA_ON para true) */
  ...(GEA_ON?[{y:'2027',t:'Estágio na GEA',w:'Engenharia Elétrica · GEA Group',d:'Próximo passo: estágio em engenharia elétrica na GEA, levando para a indústria o que venho aprendendo em eletrônica, automação e dados.'}]:[]),
  {y:'Hoje',t:'Engenharia na prática',w:'Extensão, disciplinas e indústria',d:'Sigo no bacharelado em Engenharia Elétrica, projetando placas próprias, como a da Estufa Inteligente, e levando automação para onde eu estiver.'}
 ];
-$('traj').insertAdjacentHTML('beforeend',ev.map((e,k)=>`<div class="ev rv" style="--d:.05s"><span class="yr"><span class="lq b"></span><span class="lq"></span><i>${e.y}</i></span><div class="mc"><div><div class="where">${e.w}</div><h3>${e.t}</h3><p>${e.d}</p>${e.f?`<div class="fairs">${fairs.map(f=>`<div class="fair"><b>${f.n}</b><small>${f.w}${f.r?`<span class="rank">${f.r}</span>`:''}</small><a href="${f.u}" target="_blank" rel="noopener">Ver certificado ${arrow}</a></div>`).join('')}</div>`:''}</div></div></div>`).join(''));
+$('traj').insertAdjacentHTML('beforeend',ev.map((e,k)=>`<div class="ev rv" style="--d:.05s"><span class="yr"><span class="lq b"></span><span class="lq"></span><i>${e.y}</i></span><div class="mc"><div><div class="where">${e.w}</div><h3>${e.t}</h3><p>${e.d}</p>${e.c?`<div class="fairs">${e.c.map(k=>certs[k]).map(f=>`<div class="fair"><b>${f.n}</b><small>${f.w}</small><a href="${f.u}" target="_blank" rel="noopener">${f.n.startsWith('Diploma')?'Ver diploma':'Ver certificado'} ${arrow}</a></div>`).join('')}</div>`:''}${e.f?`<div class="fairs">${fairs.map(f=>`<div class="fair"><b>${f.n}</b><small>${f.w}${f.r?`<span class="rank">${f.r}</span>`:''}</small><a href="${f.u}" target="_blank" rel="noopener">Ver certificado ${arrow}</a></div>`).join('')}</div>`:''}</div></div></div>`).join(''));
 
 const xp=[
  {i:'auto',t:'Relatórios automáticos',d:'Relatórios diários de uniformidade e de reprovações por medida gerados direto do banco de dados, com PDF e e-mail saindo sozinhos.',g:['Python','SQL','Excel']},
@@ -1090,10 +1098,10 @@ document.querySelectorAll('.nums div').forEach(d=>{const n=parseInt(d.querySelec
 /* ===== formação ===== */
 const edu=[
  {f:'ifsp/engenharia_eletrica.txt',t:'Bacharelado em Engenharia Elétrica',w:'IFSP · Câmpus Campinas',p:'2024 – previsão 2028',s:'cursando',g:['Eletrônica Analógica','Eletrônica Digital · VHDL e FPGA','Sistemas de Controle','Processamento Digital de Sinais','Eletrônica de Potência','Eletromagnetismo','Instrumentação e Controle','Mecatrônica']},
- {f:'etec/tecnico_eletronica.txt',t:'Técnico em Eletrônica',w:'ETEC Bento Quirino · Campinas',p:'concluído em 2023',s:'concluído',x:'Projeto do curso: irrigação inteligente, levado a quatro feiras de ciências.',g:['Eletrônica analógica e digital','Microcontroladores','Montagem e projeto de circuitos']},
- {f:'senai/automacao.txt',t:'Cursos de automação industrial',w:'SENAI · Sumaré',p:'2024',s:'concluído',g:['Comandos Elétricos · 120 h','CLP Siemens, TIA Portal · 40 h','CLP Siemens, TIA Portal Avançado · 40 h']}
+ {f:'etec/tecnico_eletronica.txt',c:['tec'],t:'Técnico em Eletrônica',w:'ETEC Bento Quirino · Campinas',p:'concluído em 2023',s:'concluído',x:'Projeto do curso: irrigação inteligente, levado a quatro feiras de ciências.',g:['Eletrônica analógica e digital','Microcontroladores','Montagem e projeto de circuitos']},
+ {f:'senai/automacao.txt',c:['cmd','clp','clpa'],t:'Cursos de automação industrial',w:'SENAI · Sumaré',p:'2024',s:'concluído',g:['Comandos Elétricos · 120 h','CLP Siemens, TIA Portal · 40 h','CLP Siemens, TIA Portal Avançado · 40 h']}
 ];
-$('edu').innerHTML=edu.map((e,k)=>`<div class="mc rv" style="--d:${k*.08}s"><div><div class="path">$ cat ${e.f}</div><h3>${e.t}</h3><div class="w">${e.w}</div><div class="p"><span>${e.p}</span><i class="${e.s==='cursando'?'':'off'}">${e.s}</i></div>${e.x?`<p class="x">${e.x}</p>`:''}<div class="tags">${e.g.map(x=>`<span>${x}</span>`).join('')}</div></div></div>`).join('');
+$('edu').innerHTML=edu.map((e,k)=>`<div class="mc rv" style="--d:${k*.08}s"><div><div class="path">$ cat ${e.f}</div><h3>${e.c&&e.c.length===1?`<a class="ttl" href="${certs[e.c[0]].u}" target="_blank" rel="noopener" title="Abrir o diploma">${e.t} ${arrow}</a>`:e.t}</h3><div class="w">${e.w}</div><div class="p"><span>${e.p}</span><i class="${e.s==='cursando'?'':'off'}">${e.s}</i></div>${e.x?`<p class="x">${e.x}</p>`:''}${e.c?`<div class="certs">${e.c.map(c=>certs[c]).map(c=>`<a href="${c.u}" target="_blank" rel="noopener"><span>${c.n}</span><b>${c.n.startsWith('Diploma')?'ver diploma':'ver certificado'} ${arrow}</b></a>`).join('')}</div>`:''}${e.c&&e.c.length>1?'':`<div class="tags">${e.g.map(x=>`<span>${x}</span>`).join('')}</div>`}</div></div>`).join('');
 document.querySelectorAll('#edu .rv').forEach(el=>rvObs.observe(el));
 
 
