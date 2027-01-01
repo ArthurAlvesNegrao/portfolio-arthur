@@ -1043,24 +1043,29 @@ requestAnimationFrame(frame);
   const bt=.88+.04*Math.sin(u*18)+.03*fb(u*9,5);
   if((u<.37||u>.63)&&v>bt){D=false;const n=fb(u*34+sw*12,v*24);S='leaf';B=n<.36?.03:.35+.8*(n-.36)}
  };
- const LV=12;const bk=Array.from({length:LV},()=>[]);
+ const LV=12,SETS=['sky','hill','rock','leaf','trunk','fall','pool','foam'];
+ /* cores de cada material: do escuro ao claro */
+ const PAL={sky:[[8,22,14],[222,242,170]],hill:[[10,30,20],[132,186,120]],rock:[[8,18,12],[96,124,92]],leaf:[[10,44,16],[190,244,96]],trunk:[[20,14,8],[104,78,48]],fall:[[36,96,112],[236,252,255]],pool:[[10,48,60],[150,230,240]],foam:[[90,160,176],[255,255,255]]};
+ const COL={};SETS.forEach(n=>{COL[n]=[];const [a,b]=PAL[n];for(let k=0;k<LV;k++){const f=Math.pow((k+.5)/LV,.75);COL[n].push(`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*f)).join(',')})`)}});
+ const bk={};SETS.forEach(n=>bk[n]=Array.from({length:LV},()=>[]));
+ const clr=()=>{for(const n of SETS)for(let k=0;k<LV;k++)bk[n][k].length=0};
  const size=()=>{const dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;if(!W||!H)return;cv.width=W*dpr;cv.height=H*dpr;g.setTransform(dpr,0,0,dpr,0,0);
   const fs=W<380?7:W<520?8:W<640?9:10;g.font=`${fs}px ${FNT}`;g.textBaseline='top';cw=g.measureText('M').width||fs*.6;ch=fs*1.16;
   C=Math.floor(W/cw);R=Math.floor(H/ch);A=H/W;stat=null;ox=(W-C*cw)/2;oy=(H-R*ch)/2;const st=$('sceneDim');if(st)st.textContent=C+' × '+R};
  let stat=null,dyn=[];
- const paint=(ctx,list)=>{for(let k=0;k<LV;k++){const a=list[k];if(!a.length)continue;const c=Math.round(58+197*Math.pow((k+.5)/LV,.6));ctx.fillStyle=`rgb(${c},${c},${c})`;for(let i=0;i<a.length;i+=3)ctx.fillText(a[i],ox+a[i+1]*cw,oy+a[i+2]*ch)}};
- const put=(x,y)=>{const b=B<0?0:B>1?1:B,r=RA[S],c=r[Math.min(r.length-1,Math.floor(b*r.length))];if(c!==' ')bk[Math.min(LV-1,Math.floor(b*LV))].push(c,x,y)};
- const bake=()=>{if(!C||!R)return;for(let k=0;k<LV;k++)bk[k].length=0;dyn=[];
+ const paint=(ctx,list)=>{for(const n of SETS)for(let k=0;k<LV;k++){const a=list[n][k];if(!a.length)continue;ctx.fillStyle=COL[n][k];for(let i=0;i<a.length;i+=3)ctx.fillText(a[i],ox+a[i+1]*cw,oy+a[i+2]*ch)}};
+ const put=(x,y)=>{const b=B<0?0:B>1?1:B,r=RA[S],c=r[Math.min(r.length-1,Math.floor(b*r.length))];if(c!==' ')bk[S][Math.min(LV-1,Math.floor(b*LV))].push(c,x,y)};
+ const bake=()=>{if(!C||!R)return;clr();dyn=[];
   for(let y=0;y<R;y++){const v=(y+.5)/R;for(let x=0;x<C;x++){const u=(x+.5)/C;cell(u,v,0);if(D)dyn.push(x,y);else put(x,y)}}
   stat=document.createElement('canvas');stat.width=cv.width;stat.height=cv.height;const sc=stat.getContext('2d');sc.setTransform(g.getTransform());sc.font=g.font;sc.textBaseline='top';paint(sc,bk)};
- const draw=now=>{const t=(now-T0)/1000;g.clearRect(0,0,W,H);if(!stat)bake();if(!stat)return;g.drawImage(stat,0,0,W,H);for(let k=0;k<LV;k++)bk[k].length=0;
+ const draw=now=>{const t=(now-T0)/1000;g.clearRect(0,0,W,H);if(!stat)bake();if(!stat)return;g.drawImage(stat,0,0,W,H);clr();
   for(let i=0;i<dyn.length;i+=2){const x=dyn[i],y=dyn[i+1];cell((x+.5)/C,(y+.5)/R,t);put(x,y)}
   paint(g,bk);
-  g.fillStyle='#fff';
+  g.fillStyle='#f4f7e8';
   for(let i=0;i<3;i++){const p=((t*.028+i*.37)%1.3)-.15,bx=p*C,by=(.1+.035*i+.015*Math.sin(t*1.3+i*2))*R;if(bx>0&&bx<C)g.fillText(Math.floor(t*5+i)%2?'v':'-',ox+bx*cw,oy+by*ch)}
-  g.fillStyle='rgba(255,255,255,.75)';
+  g.fillStyle='rgba(190,244,96,.85)';
   for(let i=0;i<7;i++){const side=i%2?.83:.16,p=(t*.045+i*.143)%1,lx=(side+.06*Math.sin(t*1.1+i*3)+(i%3-1)*.05)*C,ly=(.22+p*.62)*R;g.fillText(i%3?"'":',',ox+lx*cw,oy+ly*ch)}
-  for(let i=0;i<10;i++){const p=(t*.9+i*.1)%1,sx=(.5+(i%2?1:-1)*(.02+p*.09)*(1+(i%3)*.4))*C,sy=(.78-Math.sin(p*Math.PI)*.07)*R;g.fillStyle=`rgba(255,255,255,${(.9*(1-p)).toFixed(2)})`;g.fillText('·',ox+sx*cw,oy+sy*ch)}
+  for(let i=0;i<10;i++){const p=(t*.9+i*.1)%1,sx=(.5+(i%2?1:-1)*(.02+p*.09)*(1+(i%3)*.4))*C,sy=(.78-Math.sin(p*Math.PI)*.07)*R;g.fillStyle=`rgba(220,250,255,${(.9*(1-p)).toFixed(2)})`;g.fillText('·',ox+sx*cw,oy+sy*ch)}
  };
  const loop=now=>{if(vis&&!document.hidden&&now-last>66){last=now;draw(now)}requestAnimationFrame(loop)};
  const ro=new ResizeObserver(()=>{size();draw(performance.now())});ro.observe(cv);
